@@ -1,0 +1,6 @@
+{
+  "name": "ShinaAI",
+  "description": "دستیار هوشمند فارسی‌زبان شینا با گفتگو، دستیار صوتی، حافظه هوشمند، عامل خودکار، برنامه‌نویس هوشمند، اتصال GitHub و کنترل‌های مجاز دستگاه اندروید.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, isolated account metadata, and usage counters for ShinaAI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Optional email address (PII restricted to owner)" },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL" },
+        "preferredModel": { "type": "string", "enum": ["AUTO", "GEMINI_4_HYDROGEN", "GEMINI_3_8_FLASH", "GEMINI_3_5_FLASH_LITE"] },
+        "memoryEnabled": { "type": "boolean" },
+        "voiceSpeed": { "type": "number" },
+        "voicePitch": { "type": "number" },
+        "darkMode": { "type": "string", "enum": ["SYSTEM", "DARK", "LIGHT"] },
+        "wakeWordEnabled": { "type": "boolean" },
+        "totalMessages": { "type": "integer" },
+        "totalTokensEstimate": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "preferredModel", "memoryEnabled", "voiceSpeed", "voicePitch", "darkMode", "wakeWordEnabled", "totalMessages", "totalTokensEstimate", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Conversation thread metadata scoped to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "modelUsed", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "MODEL", "SYSTEM"] },
+        "content": { "type": "string" },
+        "modelId": { "type": "string" },
+        "tokensEstimate": { "type": "integer" },
+        "voiceInput": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "content", "modelId", "tokensEstimate", "voiceInput", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Long-term user-approved memory item for ShinaAI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "PROJECT", "FACT", "SETTING", "COMMAND"] },
+        "keyTitle": { "type": "string" },
+        "content": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "category", "keyTitle", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "Multi-step AI agent task plan and execution record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "goal": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLANNING", "AWAITING_APPROVAL", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"] },
+        "summary": { "type": "string" },
+        "steps": { "type": "array", "description": "Bounded list of step maps (max 20)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "goal", "status", "summary", "steps", "createdAt", "updatedAt"]
+    },
+    "CodeProject": {
+      "title": "CodeProject",
+      "description": "Saved code project generated or analyzed in Smart Programmer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "language": { "type": "string", "enum": ["KOTLIN", "PYTHON", "JAVA", "WEB", "ANDROID_COMPOSE", "DESKTOP"] },
+        "description": { "type": "string" },
+        "fileName": { "type": "string" },
+        "codeContent": { "type": "string" },
+        "explanation": { "type": "string" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "language", "description", "fileName", "codeContent", "explanation", "version", "createdAt", "updatedAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Per-user AI request telemetry for cost and performance panel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "modelId": { "type": "string" },
+        "feature": { "type": "string", "enum": ["CHAT", "VOICE", "AGENT", "CODER", "MEMORY"] },
+        "inputTokens": { "type": "integer" },
+        "outputTokens": { "type": "integer" },
+        "latencyMs": { "type": "integer" },
+        "succeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "modelId", "feature", "inputTokens", "outputTokens", "latencyMs", "succeeded", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user ShinaAI profile and preferences (strict owner isolation)."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversation threads owned by userId."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Long-term approved memories owned by userId."
+    },
+    "/users/{userId}/agentTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "Multi-step AI agent task runs owned by userId."
+    },
+    "/users/{userId}/codeProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/CodeProject" },
+      "description": "Smart Programmer code projects owned by userId."
+    },
+    "/users/{userId}/usageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "Model usage & token telemetry logs owned by userId."
+    }
+  }
+}

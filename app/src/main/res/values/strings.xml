@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ShinaAI</string>
+    <string name="brand_persian">شینا</string>
+    <string name="brand_tagline">دستیار هوشمند شخصی، صوتی و برنامه‌نویس شما</string>
+    <string name="nav_home">دستیار</string>
+    <string name="nav_chat">گفتگو</string>
+    <string name="nav_agent">عامل</string>
+    <string name="nav_coder">کدنویسی</string>
+    <string name="nav_more">ابزارها</string>
+
+    <string name="voice_channel_name">شنود هوشمند شینا</string>
+    <string name="voice_channel_desc">اعلان دائمی برای حالت شنود مداوم و تشخیص عبارت بیدارباش سلام شینا</string>
+    <string name="voice_service_title">شینا در حال گوش دادن است</string>
+    <string name="voice_service_text">برای فعال‌سازی بگویید «سلام شینا» یا برای توقف ضربه بزنید.</string>
+    <string name="voice_service_stop">توقف شنود</string>
+
+    <string name="sign_in_google">ورود امن با حساب Google</string>
+    <string name="sign_in_subtitle">برای جداسازی کامل حافظه، تاریخچه گفتگوها و پروژه‌ها با حساب Google وارد شوید.</string>
+</resources>
